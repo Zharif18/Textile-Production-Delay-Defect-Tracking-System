@@ -1,7 +1,12 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
-export const UPLOADS_BASE_URL = import.meta.env.VITE_UPLOADS_BASE_URL || '';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE_URL = !rawApiUrl
+  ? '/api/v1'
+  : rawApiUrl.endsWith('/api/v1')
+    ? rawApiUrl
+    : `${rawApiUrl}/api/v1`;
+export const UPLOADS_BASE_URL = (import.meta.env.VITE_UPLOADS_BASE_URL || '').trim().replace(/\/+$/, '');
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

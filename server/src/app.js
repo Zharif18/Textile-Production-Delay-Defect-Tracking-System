@@ -36,6 +36,14 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/uploads', express.static(env.uploadDir));
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Textile Production Tracker API is running',
+    health: '/api/v1/health',
+  });
+});
+
 app.get('/api/v1/health', (_req, res) => {
   res.status(200).json({
     success: true,
